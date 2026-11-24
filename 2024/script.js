@@ -39,6 +39,6 @@ function moveSlide(galleryId, step) {
 document.addEventListener("DOMContentLoaded", function () {
     var note = document.createElement("div");
     note.style.cssText = "background:#fff8d6;color:#333;font:14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;";
-    note.innerHTML = 'This is my old site, from 2024. <a href="/" style="color:#1a4fa0">Current site &rarr;</a>';
+    note.innerHTML = 'This is my old site, from 2024. <a href="../index.html" style="color:#1a4fa0">Current site &rarr;</a>';
     document.body.insertBefore(note, document.body.firstChild);
 });
