@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPark Bikes</title>
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <div class="header">
+        <a href="index.html" class="home-icon">SkyParker>>></a>
+        <a href="codes.html" class="codesTab">codes</a>
+        <a href="runs.html">runs<span class="play-icon">▶🏃</span></a>
+        <a href="bikes.html">bikes<span class="bike-icon">🚴</span></a>
+        <a href="arts.html">arts🎨<span class="paintbrush-icon">🖌️</span><span class="computer-icon">🖥️</span></a>
+        <!-- Add more links as needed -->
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h1>Pictures from my 400 mile journey around the Bay!</h1>
+        
+        <div class="gallery indexGallery" id="gallery7">
+            <div class="gallery-images">
+                <img src="images/BayPack.png" alt="Image 1" class="gallery-img">
+                <img src="images//BridgeTogether.jpg" alt="Image 2" class="gallery-img">
+                <img src="images/MissionPeak.JPG" alt="Image 3" class="gallery-img">
+                <img src="images/Abandonded.JPG" alt="Image 3" class="gallery-img">
+                <img src="images/LightRays.JPG" alt="Image 3" class="gallery-img">
+                <img src="images/SunHolder.jpg" alt="Image 3" class="gallery-img">
+                <img src="images/Berkeley.jpg" alt="Image 3" class="gallery-img">
+            </div>
+            <button class="prev" onclick="moveSlide('gallery7',-1)">&#10094;</button>
+            <button class="next" onclick="moveSlide('gallery7',1)">&#10095;</button>
+        </div>
+        <h3>My first trip was in the desert during a heatwave!</h3>
+        <img src="images/DesertPack.png" width="400px">
+    </div>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

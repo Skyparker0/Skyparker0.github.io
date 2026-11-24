@@ -1,295 +1,46 @@
 :root {
-    --primary-color: #0077ff;
-    --light-text: #e5f1ff;
-    --dark-text: #1d2024;
+  --bg: #fdfcfa;
+  --text: #1f1f1f;
+  --muted: #6b6b6b;
+  --link: #1a4fa0;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
-* {
-    font-family: 'Roboto Mono', monospace;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --text: #e8e6e3;
+    --muted: #9a9a9a;
+    --link: #8ab4f8;
+  }
 }
 
 body {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.content {
-    padding: 10px 20px;
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 4rem 16px;
 }
 
-a {
-    color: inherit;
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
 }
 
-/* Sticky Header */
-.header {
-    position: sticky;
-    top: 0;
-    background-color: var(--primary-color);
-    padding: 10px;
-    text-align: left;
-    z-index: 1000;
+a { color: var(--link); }
+
+img { max-width: 100%; height: auto; }
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
 }
+.links li { margin: 0.3rem 0; }
 
-.home-icon {
-    background-color: var(--dark-text);
-    border-radius: 15px 0px 0px 0px;
-}
-
-.codesTab::after {
-    content: '|'; /* Blinky cursor */
-    font-weight: bold;
-    display: inline-block;
-    animation: blink 1s step-start infinite;
-}
-
-@keyframes blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-.play-icon {
-    display: inline-block;
-    animation: jump 2s infinite;
-}
-
-@keyframes jump {
-    0%, 100% {
-        transform: translateX(0);
-    }
-    50% {
-        transform: translateX(5px); /* Adjust distance as needed */
-    }
-}
-
-.bike-icon {
-    display: inline-block;
-    animation: move 2s ease-in-out infinite;
-}
-
-@keyframes move {
-    0%, 100% {
-        transform: translateX(0%) scaleX(-1) scale(1.5); /* Adjust starting position */
-    }
-    50% {
-        transform: translateX(30%) scaleX(-1) scale(1.5); /* Adjust distance */
-    }
-}
-
-.paintbrush-icon {
-    display: inline-block;
-    animation: dip 2s ease-in-out infinite;
-}
-
-@keyframes dip {
-    0%, 100% {
-        transform: translateX(-10px) translateY(-10px) scale(1.5); /* Adjust starting position */
-    }
-    50% {
-        transform: translateX(-10px) translateY(-10px) scale(1.5) scaleX(-1); /* Adjust distance */
-    }
-}
-
-.computer-icon {
-    display: inline-block;
-    transform: translateX(-10px) scale(1.5);
-}
-
-/* Header Links */
-.header a {
-    color: var(--light-text);
-    text-decoration: none;
-    padding: 10px 30px;
-    display: inline-block;
-    transition: 0.1s;
-    border-bottom: 5px solid var(--light-text);
-    box-sizing: content-box;
-}
-
-.header a:hover {
-    background-color: var(--light-text);
-    color: var(--dark-text);
-    border-bottom: 5px solid transparent;
-    border-radius:  0px 15px 0px 0px;
-}
-
-/* Accordion Styles */
-.accordion {
-    background-color: #f1f1f1;
-    color: #444;
-    cursor: pointer;
-    padding: 18px;
-    width: 100%;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
-    transition: 0.4s;
-    border-bottom: 1px solid #ddd;
-}
-
-.active, .accordion:hover {
-    background-color: #ddd;
-}
-
-.panel {
-    padding: 0 18px;
-    display: none;
-    background-color: white;
-    overflow: hidden;
-}
-
-/* Project Description and Iframe */
-.project .description {
-    margin-top: 15px;
-}
-
-.project iframe {
-    width: 100%;
-    height: 400px;
-    border: none;
-}
-
-.card-container {
-    display: flex;
-    align-items: flex-start; /* Align items at the top */
-}
-
-.card {
-    flex: 1;
-    background-color: var(--light-text);
-    border: 1px solid var(--light-text);
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 8px 4px 8px rgba(0, 0, 0, 0.5);
-    overflow: hidden; /* Hide overflow if needed */
-}
-
-.card-img {
-    max-width: 300px; /* Limit the width of the image */
-    height: auto; /* Maintain aspect ratio */
-    object-fit: cover; /* Ensure the image fits without stretching */
-    border-radius: 0px 20px 20px 0px;
-    padding-left: 15px;
-}
-
-@media (max-width: 768px) {
-    .card-container {
-        flex-direction: column; /* Stack items vertically */
-    }
-
-    .card-img {
-        max-width: 100%;
-        padding-left: 0;
-        margin-top: 20px; /* Add some space between text and image */
-        border-radius: 0px 0px 20px 20px;
-    }
-}
-
-.gallery {
-    position: relative;
-    
-    margin: auto;
-    overflow: hidden;
-    border-radius: 0px 20px 20px 0px;
-}
-
-#gallery3 {
-    max-width:700px;
-}
-
-#gallery4 {
-    max-width: 500px;
-}
-
-#gallery5 {
-    max-width: 500px;
-}
-
-#gallery6 {
-    max-width: 700px;
-    max-height: 500px;
-}
-
-#gallery7 {
-    max-width: 400px;
-}
-
-#gallery8 {
-    max-width: 700px;
-}
-
-.indexGallery {
-    max-width: 300px; /* Adjust width as needed */
-}
-
-.gallery-images {
-    display: flex;
-    transition: transform 0.5s ease;
-}
-
-.gallery-img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: top;
-}
-
-button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    font-size: 18px;
-}
-
-.prev {
-    left: 10px;
-}
-
-.next {
-    right: 10px;
-}
-
-
-details {
-    background-color: var(--light-text);
-    border-radius: 5px;
-    margin: 5px 0;
-    transition: background-color 0.1s;
-}
-
-summary {
-    background-color: var(--primary-color); /* Keep this color even when open */
-    color: var(--light-text);
-    cursor: pointer;
-    padding: 10px;
-    border-bottom: 3px solid var(--light-text);
-    border-radius: 5px;
-    transition: background-color 0.1s;
-}
-
-details[open] {
-    background-color: var(--light-text); /* Apply light background to everything when open */
-}
-
-details[open] summary {
-    background-color: var(--primary-color); /* Keep the primary color when open */
-    color: var(--light-text);
-    border-bottom: 3px solid black;
-}
-
-details {
-    margin: 5px 0 0;
-    padding: 10px;
-    background-color: var(--light-text); /* Same background for content */
-    color: var(--dark-text);
-    border-radius: 0 0 5px 5px;
-}
-
+/* Placeholder text that still needs your words. Delete once filled in. */
+.todo { color: var(--muted); font-style: italic; }
