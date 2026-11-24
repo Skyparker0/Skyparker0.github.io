@@ -21,10 +21,32 @@ body {
 }
 
 main {
-  max-width: 36rem;
+  max-width: 52rem;
   margin: 0 auto;
   padding: 4rem 16px;
 }
+
+.top {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.me { width: 100%; border-radius: 4px; }
+@media (max-width: 600px) {
+  .top { grid-template-columns: 1fr; gap: 1.5rem; }
+  .me { max-width: 15rem; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4rem;
+}
+.grid a { display: block; }
+.grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+@media (max-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 
 h1 {
   font-size: 1.6rem;
